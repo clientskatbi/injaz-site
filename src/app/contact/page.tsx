@@ -9,9 +9,9 @@ import { PhoneIcon, PinIcon, ClockIcon } from "@/components/Icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "مكتب إنجاز العين في المويجعي | العنوان والهاتف",
+  title: "مكتب إنجاز العين: العنوان وساعات العمل | تخليص معاملات",
   description:
-    "مكتب إنجاز في المويجعي، العين: شارع خليفة بن زايد، مبنى بن حم. يعمل يومياً 7:00 ص–10:30 م. اتصل 0543103028 أو راسلنا عبر واتساب.",
+    "مكتب إنجاز العين في المويجعي – شارع خليفة بن زايد، مبنى بن حم. ساعات العمل يومياً 7:00 صباحاً–10:30 مساءً. لتخليص معاملاتك: 0543103028.",
   alternates: { canonical: "/contact/" },
 };
 
@@ -51,6 +51,37 @@ export default function ContactPage() {
         الرقم 0543103028 أو راسلنا على واتساب على الرقم نفسه، واشرح معاملتك لنخبرك بالمستندات
         المطلوبة والمدة المتوقّعة قبل حضورك إلى المكتب.
       </AnswerBox>
+
+      <div className="mt-8 grid gap-4 rounded-[14px] border border-line bg-surface p-5 sm:grid-cols-3">
+        <div>
+          <div className="flex items-center gap-2 font-semibold text-navy-900">
+            <ClockIcon className="h-4 w-4 text-gold-600" />
+            ساعات العمل اليومية
+          </div>
+          <p className="m-0 mt-1 text-ink-600">
+            من <bdi className="ltr">{site.hours.opens}</bdi> صباحاً حتى{" "}
+            <bdi className="ltr">{site.hours.closes}</bdi> مساءً، طوال أيام الأسبوع.
+          </p>
+        </div>
+        <div>
+          <div className="flex items-center gap-2 font-semibold text-navy-900">
+            <PinIcon className="h-4 w-4 text-gold-600" />
+            الموقع
+          </div>
+          <p className="m-0 mt-1 text-ink-600">المويجعي – شارع خليفة بن زايد – مبنى بن حم – العين</p>
+        </div>
+        <div>
+          <div className="flex items-center gap-2 font-semibold text-navy-900">
+            <PhoneIcon className="h-4 w-4 text-gold-600" />
+            الهاتف والواتساب
+          </div>
+          <p className="m-0 mt-1 text-ink-600">
+            <a href={telLink} data-conv="call" className="text-ink-600 hover:text-gold-800">
+              <bdi className="ltr">{site.phone}</bdi>
+            </a>
+          </p>
+        </div>
+      </div>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
         <div>
